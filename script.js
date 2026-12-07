@@ -1,120 +1,113 @@
 // scripts.js - Lógica del Carrusel Corregida (Alineación y Dinámica)
 
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // 1. Seleccionamos los elementos del DOM
     const carruselViewport = document.getElementById('carruselViewport');
     const carruselTrack = document.getElementById('carruselTrack');
-    let cards = Array.from(document.querySelectorAll('.carrusel__container-item'));
     const btnPrev = document.getElementById('btnPrev');
     const btnNext = document.getElementById('btnNext');
-    
-    // Obtenemos el gap del CSS
-    const trackStyles = window.getComputedStyle(carruselTrack);
-    const gap = parseInt(trackStyles.getPropertyValue('gap')) || 30; 
+    const dotsContainer = document.getElementById('carruselDots');
 
-    // ESTADO
+    if (!carruselViewport || !carruselTrack || !btnPrev || !btnNext) {
+        return;
+    }
+
+    let cards = Array.from(carruselTrack.querySelectorAll('.carrusel__container-item'));
+    const trackStyles = window.getComputedStyle(carruselTrack);
+    let gap = parseInt(trackStyles.getPropertyValue('gap'), 10) || 18;
     let currentPosition = 0;
     let scrollAmount = 0;
+    let visibleCards = 1;
+    let maxPage = 0;
+    let touchStartX = 0;
 
-    // ============================================================
-    // FUNCIÓN PRINCIPAL: Calcular, Centrar y Alinear (Responsive)
-    // ============================================================
     function ajustarVisorCarrusel() {
         const viewportWidth = carruselViewport.offsetWidth;
-        const esMobile = window.innerWidth <= 768;
+        gap = parseInt(window.getComputedStyle(carruselTrack).gap, 10) || 18;
+        visibleCards = window.innerWidth <= 768 ? 1 : window.innerWidth <= 1100 ? 2 : 3;
 
-        cards = Array.from(document.querySelectorAll('.carrusel__container-item'));
+        const cardWidth = Math.floor((viewportWidth - (gap * (visibleCards - 1))) / visibleCards);
 
-        if (esMobile) {
-            // --- LÓGICA MÓVIL: 1 IMAGEN POR CLIC ---
-            cards.forEach((card) => {
-                card.style.width = `${viewportWidth}px`;
-                card.style.height = '350px';
-                card.style.marginLeft = '0';
-                card.style.marginRight = '0';
-            });
-            scrollAmount = viewportWidth;
-        } else {
-            // --- LÓGICA ESCRITORIO: 3 IMÁGENES ---
-            const totalGapSpace = gap * 2;
-            const availableWidthForPhotos = viewportWidth - totalGapSpace;
-            let cardWidth = Math.floor(availableWidthForPhotos / 3);
+        cards.forEach((card) => {
+            card.style.width = `${cardWidth}px`;
+        });
 
-            const totalExtraSpace = viewportWidth - ((cardWidth * 3) + totalGapSpace);
-            const lateralMargin = totalExtraSpace / 2;
-            
-            cards.forEach((card, index) => {
-                card.style.width = `${cardWidth}px`;
-                card.style.height = '450px'; 
-                
-                card.style.marginLeft = `${gap}px`;
-                card.style.marginRight = '0';
-
-                if (index === 0) {
-                    card.style.marginLeft = `${lateralMargin}px`;
-                } else if (index === cards.length - 1) {
-                    card.style.marginRight = `${lateralMargin}px`;
-                }
-            });
-            scrollAmount = cardWidth + gap;
-        }
+        scrollAmount = cardWidth + gap;
+        maxPage = Math.max(0, cards.length - visibleCards);
 
         currentPosition = 0;
-        carruselTrack.style.transform = `translateX(0px)`;
+        carruselTrack.style.transform = 'translateX(0px)';
+        renderDots();
         actualizarBotones();
     }
 
-    // ============================================================
-    // FUNCIONES DE MOVIMIENTO
-    // ============================================================
     function moveNext() {
-        currentPosition -= scrollAmount;
-        const trackScrollWidth = carruselTrack.scrollWidth;
-        const viewportWidth = carruselViewport.offsetWidth;
-        const maxScroll = -(trackScrollWidth - viewportWidth); 
-
-        if (currentPosition <= maxScroll) {
-            currentPosition = maxScroll;
-        }
-        
-        carruselTrack.style.transform = `translateX(${currentPosition}px)`;
-        actualizarBotones();
+        const index = Math.min(getActiveIndex() + 1, maxPage);
+        goToIndex(index);
     }
 
     function movePrev() {
-        currentPosition += scrollAmount;
-        if (currentPosition >= 0) {
-            currentPosition = 0;
-        }
+        const index = Math.max(getActiveIndex() - 1, 0);
+        goToIndex(index);
+    }
+
+    function goToIndex(index) {
+        currentPosition = -(index * scrollAmount);
         carruselTrack.style.transform = `translateX(${currentPosition}px)`;
         actualizarBotones();
+        updateDots(index);
     }
 
-    // ============================================================
-    // CONTROL DE UI (Dinámico)
-    // ============================================================
+    function getActiveIndex() {
+        if (scrollAmount === 0) return 0;
+        return Math.round(Math.abs(currentPosition) / scrollAmount);
+    }
+
     function actualizarBotones() {
-        btnPrev.disabled = currentPosition >= 0;
-        
-        const trackScrollWidth = carruselTrack.scrollWidth;
-        const viewportWidth = carruselViewport.offsetWidth;
-        const maxScroll = -(trackScrollWidth - viewportWidth);
-
-        btnNext.disabled = currentPosition <= (maxScroll + 1); 
-        
-        btnPrev.style.opacity = btnPrev.disabled ? 0.2 : 1;
-        btnNext.style.opacity = btnNext.disabled ? 0.2 : 1;
+        const activeIndex = getActiveIndex();
+        btnPrev.disabled = activeIndex <= 0;
+        btnNext.disabled = activeIndex >= maxPage;
     }
 
-    // ============================================================
-    // EVENTOS
-    // ============================================================
+    function renderDots() {
+        if (!dotsContainer) return;
+
+        dotsContainer.innerHTML = '';
+        for (let index = 0; index <= maxPage; index += 1) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'carrusel__dot';
+            dot.setAttribute('aria-label', `Ir al grupo ${index + 1}`);
+            dot.addEventListener('click', () => goToIndex(index));
+            dotsContainer.appendChild(dot);
+        }
+        updateDots(0);
+    }
+
+    function updateDots(index) {
+        if (!dotsContainer) return;
+        const dots = dotsContainer.querySelectorAll('.carrusel__dot');
+        dots.forEach((dot, dotIndex) => {
+            const isActive = dotIndex === index;
+            dot.classList.toggle('is-active', isActive);
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
+    }
+
     ajustarVisorCarrusel();
     window.addEventListener('resize', ajustarVisorCarrusel);
-
     btnNext.addEventListener('click', moveNext);
     btnPrev.addEventListener('click', movePrev);
+
+    carruselViewport.addEventListener('touchstart', (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    carruselViewport.addEventListener('touchend', (event) => {
+        const distance = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(distance) < 40) return;
+        if (distance < 0) moveNext();
+        else movePrev();
+    }, { passive: true });
 });
 
 //Maps Tiendas

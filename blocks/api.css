@@ -1,64 +1,78 @@
-
-.api{
-    background-color: #012e5c;        
-    height: auto;
-    max-width: 1200px ;
-    margin: 40px auto;
-    padding: 0 24px 5rem;
-    
-}
-
-.api__title{
-    font-size: 3rem;
-    padding: 3rem 0;
-    text-align: center
-}
-
-.api__container{
-    overflow: hidden;
-    background-color: aliceblue;
-    height: 500px;
+.api {
     width: 100%;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 40px 16px 48px;
+}
+
+.api__title {
+    padding: 0 0 24px;
+    font-size: clamp(1.7rem, 6vw, 2.1rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.api__container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 260px;
+    aspect-ratio: 4 / 3;
     border-radius: 12px;
 }
 
-.api__container iframe{
+.api__container iframe {
+    display: block;
     width: 100%;
     height: 100%;
-}
+    border: 0;
 
-@media (min-width: 769px) and (max-width: 1024px) {
-    .api {
-        margin: 32px auto;
-        padding: 0 24px 48px;
+ }
+
+ 
+
+    .api__img{
+        width: 300px;
+        position: absolute;
+        z-index: 1000;
+       top: -10%;
+
     }
 
+    @media (min-width:768px) {
+        .api__img{
+            position: absolute;
+            width: 500px;
+            top: 12%;
+        }
+    }
+ 
+@media (min-width: 1024px) {
     .api__title {
-        font-size: 2.4rem;
-        padding: 2.5rem 0;
+        font-size: clamp(2rem, 3.5vw, 3rem);
+    }
+
+    .api {
+        padding: 56px 5vw 72px;
     }
 
     .api__container {
-        height: 420px;
-    }
-}
-
-@media (max-width: 768px) {
-    .api {
-        margin: 0 auto;
-        padding: 40px 16px 48px;
+        min-height: 360px;
+        aspect-ratio: 16 / 7;
     }
 
-    .api__title {
-        font-size: 1.8rem;
-        line-height: 1.25;
-        padding: 0 0 24px;
+    .api__container iframe {
+        border: 0;
     }
 
-    .api__container {
-        height: auto;
-        aspect-ratio: 4 / 3;
-        min-height: 280px;
-        border-radius: 8px;
+    
+    .api__img{
+        width: 500px;
+        position: absolute;
+        z-index: 1000;
+        top: 0px
+
     }
+
+   
 }

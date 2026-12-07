@@ -1,157 +1,136 @@
-.franchise{
-    background-color: rgb(2, 66, 131);         /* Color base corporativo de fondo */
-    width: 100%;
+.franchise {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-family: "Roboto", sans-serif;
+    width: 100%;
+    padding: 40px 16px 48px;
+    background-color: rgb(2, 66, 131);
     color: aliceblue;
-    box-sizing: border-box;
-    padding-bottom: 5rem;
+}
+
+.franchise__title {
+    width: 100%;
+    padding: 0;
+    margin: 0 auto 24px;
+    font-size: clamp(1.7rem, 6vw, 2.1rem);
+    line-height: 1.2;
+    text-align: center;
 }
 
 .franchise__container {
-    gap: 30px;
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    max-width: 1200px;
-    box-sizing: border-box;
+    max-width: 68rem;
+    gap: 16px;
+    padding: 0;
 }
 
-.franchise__title{
-    display: block;
-    font-size: 3rem;
-    text-align: right;
-    padding: 3rem;
-}
-
-.franchise__container-item{
+.franchise__container-item,
+.franchise__container-item:nth-child(even),
+.franchise__container-item:hover,
+.franchise__container-item:nth-child(even):hover {
     display: grid;
-    grid-template-columns: 1fr 3fr;
-    gap: 50px;
-    padding: 30px;
-    align-items: center;
-    transition: grid-template-columns 0.5s ease-in-out !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background-color: rgba(1, 46, 92, 0.32);
+    transform: none;
 }
 
-.franchise__container-item:hover {
-    grid-template-columns: 1.5fr 1fr !important; /* 👈 La imagen toma más espacio y el texto se comprime */
-    background-color: rgba(255, 0, 0, 0.75);
-    border-radius: 12px;
-}
-
-.franchise__container-item img {
-    width: 100% !important;         /* Ocupa todo el ancho disponible de la tarjeta */
-    height: 220px !important;       /* Ajusta este valor al alto fijo que prefieras (ej. 200px, 250px) */
-    object-fit: cover !important;   /* Hace que la imagen actúe como "cover", llenando el cuadro sin deformarse */
-    display: block !important;
-    border-radius: 10px !important; /* Opcional: si quieres redondear ligeramente las esquinas de las fotos */
-    background-color: aliceblue;
-    transition: all 0.5s ease-in-out !important;
-}
-
+.franchise__container-item img,
+.franchise__container-item:nth-child(even) img,
 .franchise__container-item:hover img {
-    height: 320px !important; /* 👈 La altura de la imagen crece considerablemente como en tu captura */
-    grid-template-columns: 1.5fr 1fr !important;
+    order: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    object-fit: cover;
 }
 
-.franchise__container-title{
-    text-align: start;
-    font-size: 2.5rem;
+.franchise__container-title {
+    margin-bottom: 6px;
+    font-size: 1.45rem;
     font-weight: bolder;
 }
 
-.franchise__description{
-    display: flexbox;
+.franchise__description {
+    display: flex;
     flex-direction: column;
-    text-align: start;
-    gap: 20px;
-    transition: all 0.5s ease-in-out !important;
+    gap: 8px;
+    line-height: 1.55;
 }
 
-.franchise__container-item:nth-child(even) {
-    grid-template-columns: 3fr 1fr !important;
+.franchise__description br {
+    display: none;
 }
 
-/* 👈 EL TRUCO CLAVE: Al hacer hover en la tarjeta roja, invertimos las proporciones 
-   para que la imagen (que está a la derecha) se expanda con la misma proporción (1fr 1.5fr) */
-.franchise__container-item:nth-child(even):hover {
-    grid-template-columns: 1fr 1.5fr !important; 
+.franchise__description small {
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
+@media (min-width: 768px) {
+    .franchise__container-item,
+    .franchise__container-item:nth-child(even),
+    .franchise__container-item:hover,
+    .franchise__container-item:nth-child(even):hover {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        padding: 18px;
+    }
 
-.franchise__container-item:nth-child(even) img {
-    order: 2 !important; /* La imagen se queda a la derecha */
+    .franchise__container-item:nth-child(even) img {
+        order: 2;
+    }
+
 }
-
-@media (min-width: 769px) and (max-width: 1024px) {
+@media (min-width: 1024px) {
     .franchise__title {
-        font-size: 2.5rem;
-        padding: 2.5rem 2rem;
+        font-size: clamp(2rem, 3.5vw, 3rem);
     }
 
-    .franchise__container {
-        padding: 12px 24px;
+    .franchise {
+        padding: 56px 5vw 72px;
     }
 
-    .franchise__container-item {
+    .franchise__title {
+        margin-bottom: 24px;
+        text-align: center;
+    }
+
+    .franchise__container-item,
+    .franchise__container-item:nth-child(even) {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
         gap: 28px;
-        padding: 24px;
+        padding: 22px;
+    }
+
+    .franchise__container-item:nth-child(even) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     }
 
     .franchise__container-item img,
     .franchise__container-item:hover img {
-        height: 240px !important;
+        height: 260px;
+        aspect-ratio: auto;
     }
 
     .franchise__container-title {
         font-size: 2rem;
     }
-}
 
-@media (max-width: 768px) {
-    .franchise {
-        padding: 0 0 48px;
+    .franchise__description small {
+        font-size: 1rem;
     }
 
-    .franchise__title {
-        width: 100%;
-        font-size: 1.8rem;
-        text-align: center;
-        padding: 40px 16px 24px;
-    }
+    
 
-    .franchise__container {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        padding: 0 16px;
-    }
-
-    .franchise__container-item,
-    .franchise__container-item:nth-child(even),
-    .franchise__container-item:hover,
-    .franchise__container-item:nth-child(even):hover {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 16px;
-        padding: 16px;
-        border-radius: 10px;
-    }
-
-    .franchise__container-item img,
-    .franchise__container-item:nth-child(even) img,
     .franchise__container-item:hover img {
-        order: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        aspect-ratio: 16 / 10;
+        height: 300px;
     }
 
-    .franchise__container-title {
-        font-size: 1.6rem;
-    }
-
-    .franchise__description {
-        gap: 12px;
-    }
 }

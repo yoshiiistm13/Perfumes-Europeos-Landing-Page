@@ -1,0 +1,141 @@
+.nosotros {
+    width: 100%;
+    padding: 88px 24px;
+}
+
+.nosotros__container {
+    position: relative;
+    width: min(1180px, 100%);
+    min-height: 460px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.nosotros__img {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+}
+
+.nosotros__img img {
+    position: absolute;
+    z-index: 2000;
+    width: 340px;
+    max-width: none;
+    height: auto;
+    right: -30px;
+    bottom: 0;
+}
+
+.nosotros__title{
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.5rem;
+}
+
+.square_blue {
+    position: relative;
+    
+    width: 68%;
+    min-height: 30px;
+    background-color: #0e5092;
+    border-radius: 18px;
+}
+
+.nosotros__text {
+    position: absolute;
+    z-index: 3;
+    left: 34%;
+    top: 50%;
+    width: 56%;
+    transform: translate(-50%, -50%);
+    padding: 48px;
+    color: #fff;
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+
+@media (max-width: 768px) {
+    .nosotros {
+        padding: 56px 16px;
+    }
+
+    .nosotros__container {
+        min-height: 560px;
+        align-items: flex-start;
+    }
+
+    .square_blue {
+        width: 100%;
+        min-height: 400px;
+        margin-top: 0;
+    }
+
+    .nosotros__text {
+        left: 50%;
+        top: 150px;
+        width: 90%;
+        padding: 28px 20px;
+        
+    }
+
+    .nosotros__img img {
+        right: 50%;
+        bottom: 0;
+        width: 260px;
+        transform: translateX(50%);
+    }
+}
+
+@media (min-width: 1024px) {
+    .nosotros {
+        padding: 150px 24px;
+    }
+
+    .nosotros__container {
+        min-height: 460px;
+    }
+
+    .square_blue {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        min-height: 460px;
+    }
+
+    .nosotros__img {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+    }
+
+    .nosotros__title{
+    font-weight: bold;
+    font-size: 2rem;
+    
+}
+
+    .nosotros__img img {
+        right: auto;
+        left: -70px;
+        bottom: -160px;
+        width: 700px
+    }
+
+    .nosotros__text {
+        z-index: 3;
+        left: auto;
+        right: 0;
+        top: 50%;
+        width: 58%;
+        transform: translateY(-50%);
+        padding: 48px 56px 48px 24px;
+        text-align: left;
+        font-size: 1.5rem;
+    }
+}
